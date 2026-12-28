@@ -1,0 +1,19 @@
+--- shoji
+sample.pptx: 1 file pushed, 0 skipped. 260.9 MB/s (32327 bytes in 0.000s)
+ERROR: could not get idle state.
+opened after 5406 ms
+ok   opens a file from the system picker
+274.64,325.13182373046874
+ok   a double tap edits the text
+FAIL the slide text changed
+ok   New slide adds a slide
+FAIL Back ends the show
+Save | Save a copy | Share
+ok   Save writes to the original file
+ok   the share sheet opens
+ok   the system asks where to save a copy
+ undefined | 0 sample (1).pptx | 45391 sample.pptx |  undefined
+FAIL Back returns home, with the file in Recent
+ok   a new blank file opens
+ok   the release APK installs and starts
+exit 1
