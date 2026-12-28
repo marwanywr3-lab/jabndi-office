@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jabndi Office</title>
+<meta name="claude:search" content="Website of Jabndi Office, four Windows office apps for documents, sheets, slides and PDF. Download the launcher or each app alone, look at real screenshots in sliding panels, and read it in Arabic or English. Japandi look in indigo, moss, clay and seal red.">
+<meta name="description" content="Four office apps for Windows, in Arabic and English.">
+<link rel="icon" href="img/jabndi-office.svg">
+<style>
+@font-face{font-family:Plex;src:url(fonts/en-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0-24F,U+2000-206F}
+@font-face{font-family:Plex;src:url(fonts/en-600.woff2);font-weight:600;font-display:swap;unicode-range:U+0-24F,U+2000-206F}
+@font-face{font-family:Plex;src:url(fonts/ar-400.woff2);font-weight:400;font-display:swap;unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Plex;src:url(fonts/ar-600.woff2);font-weight:600;font-display:swap;unicode-range:U+600-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFF}
+:root{color-scheme:light;--paper:#f4efe6;--ink:#2b2a27;--soft:#615c51;--line:#d8d2c6;--sand:#e6dfd1;--pad:max(16px,5vw)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.65 Plex,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.2;text-wrap:balance}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:8px;background:var(--ink);color:var(--paper);font:600 17px/1.2 Plex,sans-serif;text-decoration:none}
+.btn:hover{background:#45423b}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:12px;padding:18px var(--pad)}
+header b{font-size:18px;font-weight:600;margin-inline-end:auto}
+#lang{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:none;color:inherit;font:600 16px Plex,sans-serif;cursor:pointer}
+#lang:hover{background:var(--sand)}
+.hero{padding:clamp(20px,4vw,52px) var(--pad) clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 6vw;align-items:end}
+h1{font-size:clamp(34px,4.6vw,56px)}
+.hero p{max-width:34em}
+.hero small{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
+.hero .btn{margin-top:20px}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><img src="img/jabndi-office.svg" alt="" width="40" height="40"><b><bdi>Jabndi Office</bdi></b><button id="lang" type="button"></button></header>
+<main>
+<section class="hero">
+  <h1 data-t="title"></h1>
+  <div><p data-t="intro"></p>
+  <a class="btn" data-file="Jabndi-Office-Setup.exe" data-t="get"></a>
+  <small data-t="needs"></small></div>
+</section>
+
+<style>
+#screen{display:flex;height:clamp(430px,46vw,680px)}
+.leaf{--c:#3f4e63;flex:1;position:relative;background:var(--c);color:var(--paper);overflow:hidden;transition:flex-grow .55s cubic-bezier(.3,.7,.2,1)}
+.leaf+.leaf{border-inline-start:1px solid rgb(244 239 230/.28)}
+.leaf.on{flex-grow:9}
+.leaf>button{position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;font:600 17px/1.3 Plex,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 6px}
+.leaf>button:focus-visible{outline-color:var(--paper);outline-offset:-6px}
+.leaf>button img{width:56px;height:56px}
+.leaf>button span{writing-mode:vertical-rl}
+.leaf.on>button{display:none}
+.open{display:none;height:100%;padding:26px clamp(18px,2.6vw,40px) 0;flex-direction:column;gap:18px}
+.leaf.on .open{display:flex}
+.open div{display:flex;align-items:center;gap:16px}
+.open div img{width:56px;height:56px;margin-inline-start:-8px}
+.open h2{font-size:26px}
+.open p{line-height:1.5}
+.shot{display:block;flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px rgb(43 42 39/.25),0 -4px 40px rgb(43 42 39/.28)}
+[dir=rtl] .shot{object-position:top right}[dir=ltr] .shot{object-position:top left}
+@media(max-width:800px){#screen{flex-direction:column;height:auto}.leaf{flex:none}.leaf+.leaf{border:0;border-top:1px solid rgb(244 239 230/.28)}
+.leaf>button{position:static;flex-direction:row;padding:10px 16px}.leaf>button img{width:44px;height:44px}.leaf>button span{writing-mode:horizontal-tb}
+.open{padding-inline:16px}.shot{flex:none;height:62vw}}
+</style>
+<section id="screen" aria-label="Jabndi apps"></section>
+
+<style>
+.how{padding:clamp(40px,6vw,88px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 5vw;align-items:center}
+.how>img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgb(43 42 39/.18)}
+h2{font-size:clamp(26px,3vw,36px)}
+.how ul{list-style:none;padding:0;margin:20px 0 26px}
+.how li{padding:14px 0;border-top:1px solid var(--line)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:800px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how">
+  <div><h2 data-t="how"></h2><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ul>
+  <a class="btn" data-file="Jabndi-Office-Setup.exe" data-t="get"></a></div>
+  <img data-shot="launcher" alt="" width="1560" height="1020" loading="lazy">
+</section>
+
+<style>
+.each{background:var(--sand);padding:clamp(40px,5vw,72px) var(--pad)}
+.each>p{margin-top:8px;max-width:38em}
+#apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+#apps a{--c:#3f4e63;display:flex;flex-direction:column;background:var(--c);color:var(--paper);border-radius:10px;padding:20px;text-decoration:none}
+#apps a:hover b{text-decoration:underline;text-underline-offset:4px}
+#apps img{width:60px;height:60px;margin-inline-start:-9px}
+#apps h3{font-size:20px;margin-top:12px}
+#apps span{font-size:15px;margin:6px 0 22px}
+#apps b{font-weight:600;margin-top:auto}
+@media(max-width:1000px){#apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#apps{grid-template-columns:minmax(0,1fr)}}
+.notes{padding:clamp(40px,5vw,72px) var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw}
+.notes h3{font-size:20px;margin-bottom:6px}
+@media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--paper);padding:28px var(--pad);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+</style>
+<section class="each"><h2 data-t="each"></h2><p data-t="eachNote"></p><div id="apps"></div></section>
+<section class="notes">
+  <div><h3 data-t="n1"></h3><p data-t="n1t"></p></div>
+  <div><h3 data-t="n2"></h3><p data-t="n2t"></p></div>
+  <div><h3 data-t="n3"></h3><p data-t="n3t"></p></div>
+</section>
+</main>
+<footer><span data-t="by"></span><span data-t="legal"></span></footer>
+
+<script>
+{
+const RELEASE='https://github.com/marwanywr3-lab/jabndi-office/releases/latest/download/'
+const APPS=[
+ {id:'washi',name:'Jabndi Washi',c:'#3f4e63',mb:137,ext:'DOCX'},
+ {id:'tatami',name:'Jabndi Tatami',c:'#5a6b4d',mb:128,ext:'XLSX, CSV'},
+ {id:'shoji',name:'Jabndi Shoji',c:'#97543a',mb:127,ext:'PPTX'},
+ {id:'hanko',name:'Jabndi Hanko',c:'#9e3d32',mb:125,ext:'PDF'}]
+const T={
+ar:{other:'English',title:'أربعة تطبيقات مكتبية هادئة لويندوز',intro:'اكتب مستنداتك، ورتّب جداولك، وجهّز عروضك، وعدّل ملفات PDF. تفتح ملفات وورد وإكسل وباوربوينت وتحفظها بصيغتها.',
+ get:'حمّل المشغّل',needs:'مجاني. ويندوز 10 أو 11 بنظام 64 بت. الحجم 91 ميجابايت.',
+ washi:'للمستندات والرسائل والتقارير، والكتابة من اليمين لليسار.',tatami:'للجداول والمعادلات والرسوم البيانية، والورقة تنقلب لليمين.',shoji:'لتصميم الشرائح وتقديمها.',hanko:'لقراءة PDF والتعليم عليه وتعديل نصه.',
+ how:'مشغّل واحد لكل التطبيقات',how1:'حمّل المشغّل وثبّته مرة واحدة.',how2:'اضغط تثبيت على التطبيق اللي تحتاجه، أو ثبّتها كلها.',how3:'افتح تطبيقاتك وحدّثها وأزلها من نفس المكان.',
+ each:'أو حمّل كل تطبيق لحاله',eachNote:'كل تطبيق يشتغل بدون المشغّل وبدون بقية التطبيقات.',dl:n=>`تحميل، ${n} ميجابايت`,
+ n1:'ويندوز بيحذّرك أول مرة',n1t:'التطبيقات جديدة وغير موقّعة رقميًا، فتطلع نافذة زرقاء. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال».',
+ n2:'ملفاتك تبقى عندك',n2t:'التطبيقات تشتغل بدون إنترنت، وتحفظ على جهازك مباشرة.',
+ n3:'هذا الإصدار الأول',n3t:'الإصدار 0.1.0 للتجربة. خلّ عندك نسخة من ملفاتك المهمة قبل ما تعدّلها.',
+ by:'Jabndi Office من مروان باربود',legal:'مبني على GenOffice المفتوح المصدر (Apache 2.0). غير تابع لمايكروسوفت.',shot:n=>`لقطة من ${n}`,launcher:'المشغّل وفيه التطبيقات الأربعة'},
+en:{other:'العربية',title:'Four quiet office apps for Windows',intro:'Write documents, keep sheets, build slides and edit PDFs. They open Word, Excel and PowerPoint files and save them in the same format.',
+ get:'Download the launcher',needs:'Free. Windows 10 or 11, 64-bit. 91 MB.',
+ washi:'Documents, letters and reports, left to right or right to left.',tatami:'Tables, formulas and charts, with sheets that flip for Arabic.',shoji:'Design slides and present them.',hanko:'Read PDFs, mark them up and edit their text.',
+ how:'One launcher for all of them',how1:'Download the launcher and install it once.',how2:'Press Install on the app you need, or install all four.',how3:'Open, update and remove your apps from the same window.',
+ each:'Or take one app alone',eachNote:'Each app runs without the launcher and without the others.',dl:n=>`Download, ${n} MB`,
+ n1:'Windows will warn you once',n1t:'The apps are new and not digitally signed, so a blue window appears. Choose “More info”, then “Run anyway”.',
+ n2:'Your files stay with you',n2t:'The apps work without internet and save straight to your computer.',
+ n3:'This is the first version',n3t:'Version 0.1.0 is for trying out. Keep a copy of important files before you edit them.',
+ by:'Jabndi Office by Marwan Barbood',legal:'Built on the open-source GenOffice (Apache 2.0). Not affiliated with Microsoft.',shot:n=>`${n} screenshot`,launcher:'The launcher with all four apps'}}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+let lang='ar',on='washi'
+try{lang=localStorage.getItem('jabndi-lang')||(navigator.language.startsWith('ar')?'ar':'en')}catch{}
+if(!T[lang])lang='en'
+const file=n=>`${n.replace(' ','-')}-Setup.exe`
+$('#screen').innerHTML=APPS.map(a=>`<article class="leaf" id="${a.id}" style="--c:${a.c}"><button type="button" aria-label="${a.name}"><img src="img/jabndi-${a.id}.svg" alt=""><span dir="ltr">${a.name}</span></button>
+ <div class="open"><div><img src="img/jabndi-${a.id}.svg" alt=""><span><h2><bdi>${a.name}</bdi></h2><p data-t="${a.id}"></p></span></div><img class="shot" data-shot="${a.id}" alt="" width="1360" height="860"></div></article>`).join('')
+$('#apps').innerHTML=APPS.map(a=>`<a style="--c:${a.c}" data-file="${file(a.name)}"><img src="img/jabndi-${a.id}.svg" alt=""><h3><bdi>${a.name}</bdi></h3><span><bdi>${a.ext}</bdi></span><b data-mb="${a.mb}"></b></a>`).join('')
+$$('[data-file]').forEach(a=>a.href=RELEASE+a.dataset.file)
+function draw(){
+ const t=T[lang],r=document.documentElement
+ r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr'
+ $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t])
+ $$('[data-mb]').forEach(e=>e.textContent=t.dl(e.dataset.mb))
+ $$('[data-shot]').forEach(e=>{const id=e.dataset.shot;e.src=`img/${id}-${lang}.webp`;e.alt=id==='launcher'?t.launcher:t.shot(APPS.find(a=>a.id===id).name)})
+ $('#lang').textContent=t.other
+ $$('.leaf').forEach(e=>e.classList.toggle('on',e.id===on))
+}
+$('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('jabndi-lang',lang)}catch{};draw()}
+$$('.leaf>button').forEach(b=>b.onclick=()=>{on=b.parentNode.id;draw()})
+draw()
+}
+</script>
+</body>
+</html>
