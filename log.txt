@@ -1,0 +1,18 @@
+--- tatami
+sample.xlsx: 1 file pushed, 0 skipped. 39.2 MB/s (7044 bytes in 0.000s)
+opened after 6667 ms
+ok   opens a file from the system picker
+cell B4
+ok   a tap picks a cell
+ok   typing changes the cell
+rows 0 3
+ok   a swipe scrolls the sheet
+Save | Save a copy | Share
+ok   Save writes to the original file
+ok   the share sheet opens
+ok   the system asks where to save a copy
+ undefined | 7050 sample (1).xlsx | 7050 sample.xlsx |  undefined
+ok   Back returns home, with the file in Recent
+ok   a new blank file opens
+ok   the release APK installs and starts
+exit 0
