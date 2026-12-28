@@ -36,6 +36,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: shots }
+      - name: Keep the screenshots
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/keep && cp shots/*.png /tmp/keep/ && cd /tmp/keep && git init -q -b test-shots && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots from Windows"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-shots
       - name: Release
         shell: bash
         env: { GH_TOKEN: '${{ github.token }}' }

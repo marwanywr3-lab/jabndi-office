@@ -40,8 +40,11 @@ for (const [id, [, ext, kind]] of Object.entries(APPS)) {
     const shots = await a.evaluate(async ({ webContents }) => { const o = []; for (const c of webContents.getAllWebContents()) { const i = await c.capturePage().catch(() => null); if (i && !i.isEmpty()) o.push([c.getURL(), i.toPNG().toString('base64'), await c.executeJavaScript('document.body.innerText').catch(() => '')]) } return o })
     const doc = shots.find(([u]) => u.includes(`://${kind}`))
     if (doc) fs.writeFileSync(`shots/${id}.png`, Buffer.from(doc[1], 'base64'))
-    check(!!doc && doc[1].length > 60000, `${id} opens a file (${doc ? doc[1].length : 0})`)
-    if (id === 'tatami') check(/المخزون/.test(doc?.[2] || ''), 'tatami engine read the workbook')
+    // words that are on screen only once the sample file itself was read
+    const proof = { washi: /دليل الورشة/, tatami: /المخزون/, shoji: /\b1 of 4\b/, hanko: /of\s*1\b/ }[id]
+    const text = doc?.[2] || ''
+    check(proof.test(text), `${id} opens its file`)
+    if (!proof.test(text)) console.log(JSON.stringify(text.slice(-600)))
     await a.close().catch(() => {})
   } catch (e) { check(false, `${id}: ${e.message.slice(0, 300)}`) }
   try { execSync(`taskkill /F /T /IM "${APPS[id][0]}.exe"`, { stdio: 'ignore' }) } catch {}
