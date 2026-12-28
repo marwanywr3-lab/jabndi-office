@@ -1,0 +1,10 @@
+name: Add the Android apps to the release
+on: { push: { branches: [android] } }
+permissions: { contents: write }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd apk && sha256sum -c SHA256SUMS && gh release upload v0.1.0 *.apk --clobber --repo ${{ github.repository }}
+        env: { GH_TOKEN: '${{ github.token }}' }
