@@ -5,22 +5,25 @@ import { execSync } from 'child_process'
 const sh = (c) => execSync(c, { encoding: 'utf8', maxBuffer: 9e7 }), wait = (ms) => new Promise((r) => setTimeout(r, ms))
 let bad = 0; const check = (ok, what) => { console.log(ok ? 'ok  ' : 'FAIL', what); if (!ok) bad++ }
 const ui = () => { try { sh('adb shell uiautomator dump /sdcard/ui.xml'); return sh('adb shell cat /sdcard/ui.xml') } catch { return '' } }
-const tapText = (re) => { for (const n of ui().matchAll(/<node [^>]*>/g)) { const m = n[0].match(/(?:text|content-desc)="([^"]*)"/g) || []; if (m.some((q) => re.test(q.replace(/^[^"]*"|"$/g, '')))) { const [, a, b, c, d] = n[0].match(/\[(\d+),(\d+)\]\[(\d+),(\d+)\]/).map(Number); sh(`adb shell input tap ${(a + c) >> 1} ${(b + d) >> 1}`); return true } } return false }
+const calm = () => { if (/isn&apos;t responding|isn't responding/.test(ui())) { hit(/^Wait$/); execSync('sleep 2') } }
+const tapText = (re) => { calm(); return hit(re) }
+const hit = (re) => { for (const n of ui().matchAll(/<node [^>]*>/g)) { const m = n[0].match(/(?:text|content-desc)="([^"]*)"/g) || []; if (m.some((q) => re.test(q.replace(/^[^"]*"|"$/g, '')))) { const [, a, b, c, d] = n[0].match(/\[(\d+),(\d+)\]\[(\d+),(\d+)\]/).map(Number); sh(`adb shell input tap ${(a + c) >> 1} ${(b + d) >> 1}`); return true } } return false }
 const front = () => sh('adb shell "dumpsys activity activities | grep -E \'(topResumedActivity|mResumedActivity)\' | head -1"').trim()
 fs.mkdirSync('shots', { recursive: true })
+sh('adb shell settings put global hide_error_dialogs 1'); await wait(20000)
 sh('adb shell settings put secure show_ime_with_hard_keyboard 1')
 const A = { washi: ['docs', 'docx'], tatami: ['sheets', 'xlsx'], shoji: ['slides', 'pptx'] }
 for (const [id, [dir, ext]] of Object.entries(A)) try {
   const PKG = 'com.marwanbarbood.jabndi.' + id; let k = 0
   const shot = (n) => fs.writeFileSync(`shots/${id}-${++k}-${n}.png`, execSync('adb exec-out screencap -p', { maxBuffer: 9e7 }))
   console.log('---', id); sh(`adb install -r debug-${id}.apk`); sh(`adb push sample.${ext} /sdcard/Download/sample.${ext}`)
-  sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await wait(6000); shot('home')
+  sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await wait(6000); calm(); shot('home')
   const [device] = await pw._android.devices(); const p = await (await device.webView({ pkg: PKG })).page()
   p.on('pageerror', (e) => console.log('page error', e.message.slice(0, 300))); p.on('console', (m) => m.type() === 'error' && !/404|column width/.test(m.text()) && console.log('console', m.text().slice(0, 300)))
   if (!k || id === 'washi') console.log(await p.evaluate(() => navigator.userAgent))
   const W = (f, a) => p.evaluate(([f, a]) => (0, eval)('(' + f + ')')(document.querySelector('#stage iframe')?.contentWindow, a), [String(f), a])
   await p.evaluate(() => document.querySelector('#open').click()); await wait(5000)
-  let got = tapText(new RegExp(`^sample\\.${ext}$|^sample$`)); if (!got) { tapText(/Show roots/); await wait(1500); tapText(/^Downloads$/); await wait(2500); got = tapText(new RegExp(`^sample(\\.${ext})?$`)) }
+  let got = tapText(new RegExp(`^sample\\.${ext}$|^sample$`)); for (let i = 0; i < 4 && !got; i++) { tapText(/Show roots/); await wait(2000); tapText(/^Downloads$/); await wait(3000); got = tapText(new RegExp(`^sample(\\.${ext})?$`)) }
   const t0 = Date.now(); let open = false; while (Date.now() - t0 < 90000 && !open) { await wait(500); open = await W((w) => !!w?.phoneOpened) } console.log('opened after', Date.now() - t0, 'ms'); await wait(1500); shot('open'); check(got && open, 'opens a file from the system picker')
   if (!open) continue
   const inset = Number((ui().match(/class="android\.webkit\.WebView"[^>]*bounds="\[\d+,(\d+)\]/) || [0, 0])[1]), d = await p.evaluate(() => devicePixelRatio)
