@@ -109,7 +109,7 @@ footer{background:var(--ink);color:var(--paper);padding:28px var(--pad);font-siz
   <div><h3 data-t="n3"></h3><p data-t="n3t"></p></div>
 </section>
 </main>
-<footer><span data-t="by"></span><span data-t="legal"></span></footer>
+<footer><span data-t="by"></span><span data-t="legal"></span><a href="privacy.html" data-t="privacy" style="color:inherit"></a></footer>
 
 <script>
 {
@@ -128,7 +128,7 @@ ar:{other:'English',title:'أربعة تطبيقات مكتبية هادئة ل�
  n1:'ويندوز بيحذّرك أول مرة',n1t:'التطبيقات جديدة وغير موقّعة رقميًا، فتطلع نافذة زرقاء. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال».',
  n2:'ملفاتك تبقى عندك',n2t:'التطبيقات تشتغل بدون إنترنت، وتحفظ على جهازك مباشرة.',
  n3:'هذا الإصدار الأول',n3t:'الإصدار 0.1.0 للتجربة. خلّ عندك نسخة من ملفاتك المهمة قبل ما تعدّلها.',
- by:'Jabndi Office من مروان باربود',legal:'مبني على GenOffice المفتوح المصدر (Apache 2.0). غير تابع لمايكروسوفت.',shot:n=>`لقطة من ${n}`,launcher:'المشغّل وفيه التطبيقات الأربعة'},
+ by:'Jabndi Office من مروان باربود',privacy:'الخصوصية',legal:'مبني على GenOffice المفتوح المصدر (Apache 2.0). غير تابع لمايكروسوفت.',shot:n=>`لقطة من ${n}`,launcher:'المشغّل وفيه التطبيقات الأربعة'},
 en:{other:'العربية',title:'Four quiet office apps for Windows',intro:'Write documents, keep sheets, build slides and edit PDFs. They open Word, Excel and PowerPoint files and save them in the same format.',
  get:'Download the launcher',needs:'Free. Windows 10 or 11, 64-bit. 91 MB.',
  washi:'Documents, letters and reports, left to right or right to left.',tatami:'Tables, formulas and charts, with sheets that flip for Arabic.',shoji:'Design slides and present them.',hanko:'Read PDFs, mark them up and edit their text.',
@@ -137,7 +137,7 @@ en:{other:'العربية',title:'Four quiet office apps for Windows',intro:'Wri
  n1:'Windows will warn you once',n1t:'The apps are new and not digitally signed, so a blue window appears. Choose “More info”, then “Run anyway”.',
  n2:'Your files stay with you',n2t:'The apps work without internet and save straight to your computer.',
  n3:'This is the first version',n3t:'Version 0.1.0 is for trying out. Keep a copy of important files before you edit them.',
- by:'Jabndi Office by Marwan Barbood',legal:'Built on the open-source GenOffice (Apache 2.0). Not affiliated with Microsoft.',shot:n=>`${n} screenshot`,launcher:'The launcher with all four apps'}}
+ by:'Jabndi Office by Marwan Barbood',privacy:'Privacy',legal:'Built on the open-source GenOffice (Apache 2.0). Not affiliated with Microsoft.',shot:n=>`${n} screenshot`,launcher:'The launcher with all four apps'}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 let lang='ar',on='washi'
 try{lang=localStorage.getItem('jabndi-lang')||(navigator.language.startsWith('ar')?'ar':'en')}catch{}
