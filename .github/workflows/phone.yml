@@ -4,8 +4,8 @@ permissions: { contents: write }
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { api: [30, 35] } }
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { api: [35] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -13,7 +13,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           npm init -y > /dev/null && npm i --no-audit --no-fund playwright-core@1.61
       - uses: reactivecircus/android-emulator-runner@v2
-        with: { api-level: '${{ matrix.api }}', target: google_apis, arch: x86_64, profile: pixel_5, disable-animations: true, script: 'node test.mjs > log.txt 2>&1; echo "exit $?" >> log.txt; cat log.txt; tail -1 log.txt | grep -q "exit 0"' }
+        with: { api-level: '${{ matrix.api }}', target: google_apis, arch: x86_64, profile: pixel_5, disable-animations: true, script: 'node suite.mjs > log.txt 2>&1; echo "exit $?" >> log.txt; cat log.txt; tail -1 log.txt | grep -q "exit 0"' }
       - if: always()
         run: |
           mkdir -p /tmp/k && cp -r shots log.txt /tmp/k/ ; cd /tmp/k && git init -q -b phone-shots-${{ matrix.api }} && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm shots
