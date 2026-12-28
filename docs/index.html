@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jabndi Office</title>
-<meta name="claude:search" content="Website of Jabndi Office, four Windows office apps for documents, sheets, slides and PDF. Download the launcher or each app alone, look at real screenshots in sliding panels, and read it in Arabic or English. Japandi look in indigo, moss, clay and seal red.">
-<meta name="description" content="Four office apps for Windows, in Arabic and English.">
+<meta name="claude:search" content="Website of Jabndi Office, four office apps for documents, sheets, slides and PDF. Choose Windows or Android, then download the launcher, an app or an APK, look at real screenshots in sliding panels, and read it in Arabic or English. Japandi look in indigo, moss, clay and seal red.">
+<meta name="description" content="Four office apps for Windows and Android, in Arabic and English.">
 <link rel="icon" href="img/jabndi-office.svg">
 <style>
 @font-face{font-family:Plex;src:url(fonts/en-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0-24F,U+2000-206F}
@@ -33,19 +33,70 @@ header b{font-size:18px;font-weight:600;margin-inline-end:auto}
 .hero{padding:clamp(20px,4vw,52px) var(--pad) clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 6vw;align-items:end}
 h1{font-size:clamp(34px,4.6vw,56px)}
 .hero p{max-width:34em}
-.hero small{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
-.hero .btn{margin-top:20px}
 @media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+#pick{padding:0 var(--pad) clamp(28px,4vw,48px)}
+#pick h2{font-size:22px;margin-bottom:14px}
+#pick div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pick button{border:0;border-radius:14px;color:var(--paper);cursor:pointer;font:400 16px/1.5 Plex,sans-serif;text-align:start;padding:clamp(18px,2.4vw,32px);min-height:clamp(190px,24vw,320px);display:flex;flex-direction:column;transition:min-height .4s cubic-bezier(.3,.7,.2,1),opacity .3s}
+#pick [data-os=windows]{background:#3f4e63}#pick [data-os=android]{background:#5a6b4d}
+#pick svg{width:clamp(56px,8vw,104px);fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;margin-bottom:auto}
+#pick b{font-size:clamp(24px,3vw,38px);font-weight:600;line-height:1.2;margin-top:18px}
+#pick button:hover b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.chosen #pick button{min-height:0;opacity:.72}
+.chosen #pick svg{width:44px}
+.chosen #pick button[aria-pressed=true],.chosen #pick button:hover{opacity:1}
+#rest{scroll-margin-top:12px}
+body:not(.chosen) #rest,.on-android .win,.on-windows .and{display:none}
 </style>
 <header><img src="img/jabndi-office.svg" alt="" width="40" height="40"><b><bdi>Jabndi Office</bdi></b><button id="lang" type="button"></button></header>
 <main>
 <section class="hero">
   <h1 data-t="title"></h1>
-  <div><p data-t="intro"></p>
-  <a class="btn" data-file="Jabndi-Office-Setup.exe" data-t="get"></a>
-  <small data-t="needs"></small></div>
+  <div><p data-t="intro"></p></div>
+</section>
+<section id="pick"><h2 data-t="pick"></h2><div>
+  <button type="button" data-os="windows" aria-pressed="false"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M12 6h56v38H12zM4 54h72l-8-10H12z"/></svg><b>Windows</b><span data-t="pickW"></span></button>
+  <button type="button" data-os="android" aria-pressed="false"><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M26 3h28v54H26zM36 50h8"/></svg><b>Android</b><span data-t="pickA"></span></button>
+</div></section>
+<div id="rest">
+
+
+
+<style>
+.how{padding:clamp(40px,6vw,88px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 5vw;align-items:center}
+.how>img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgb(43 42 39/.18)}
+h2{font-size:clamp(26px,3vw,36px)}
+.how ul{list-style:none;padding:0;margin:20px 0 26px}
+.how li{padding:14px 0;border-top:1px solid var(--line)}
+.how small{display:block;margin-top:12px;font-size:15px;color:var(--soft)}
+.how li:last-child{border-bottom:1px solid var(--line)}
+@media(max-width:800px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how win">
+  <div><h2 data-t="how"></h2><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ul>
+  <a class="btn" data-file="Jabndi-Office-Setup.exe" data-t="get"></a><small data-t="needs"></small></div>
+  <img data-shot="launcher" alt="" width="1560" height="1020" loading="lazy">
 </section>
 
+<style>
+.each{background:var(--sand);padding:clamp(40px,5vw,72px) var(--pad)}
+.each>p{margin-top:8px;max-width:38em}
+#apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+#apps a{--c:#3f4e63;display:flex;flex-direction:column;background:var(--c);color:var(--paper);border-radius:10px;padding:20px;text-decoration:none}
+#apps a:hover b{text-decoration:underline;text-underline-offset:4px}
+#apps img{width:60px;height:60px;margin-inline-start:-9px}
+#apps h3{font-size:20px;margin-top:12px}
+#apps span{font-size:15px;margin:6px 0 22px}
+#apps i{font-style:normal}
+#apps b{font-weight:600;margin-top:auto}
+@media(max-width:1000px){#apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#apps{grid-template-columns:minmax(0,1fr)}}
+.notes{padding:clamp(40px,5vw,72px) var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw}
+.notes h3{font-size:20px;margin-bottom:6px}
+@media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--ink);color:var(--paper);padding:28px var(--pad);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
+</style>
+<section class="each"><h2 data-os-t="each"></h2><p data-os-t="eachNote"></p><div id="apps"></div></section>
 <style>
 #screen{display:flex;height:clamp(430px,46vw,680px)}
 .leaf{--c:#3f4e63;flex:1;position:relative;background:var(--c);color:var(--paper);overflow:hidden;transition:flex-grow .55s cubic-bezier(.3,.7,.2,1)}
@@ -64,50 +115,22 @@ h1{font-size:clamp(34px,4.6vw,56px)}
 .open p{line-height:1.5}
 .shot{display:block;flex:1;min-height:0;width:100%;object-fit:cover;object-position:top;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px rgb(43 42 39/.25),0 -4px 40px rgb(43 42 39/.28)}
 [dir=rtl] .shot{object-position:top right}[dir=ltr] .shot{object-position:top left}
+.on-android .shot{object-fit:contain;object-position:top;box-shadow:none;border-radius:0;align-self:center;width:auto;max-width:100%;height:auto;flex:none;border-radius:22px;outline:7px solid #1d1c1a;margin-top:12px}
+.on-android #screen{height:clamp(560px,58vw,860px)}
+.on-android .open{overflow:hidden}
+.on-android .shot{width:min(100%,380px)}
 @media(max-width:800px){#screen{flex-direction:column;height:auto}.leaf{flex:none}.leaf+.leaf{border:0;border-top:1px solid rgb(244 239 230/.28)}
 .leaf>button{position:static;flex-direction:row;padding:10px 16px}.leaf>button img{width:44px;height:44px}.leaf>button span{writing-mode:horizontal-tb}
-.open{padding-inline:16px}.shot{flex:none;height:62vw}}
+.open{padding-inline:16px}.shot{flex:none;height:62vw}.on-android #screen{height:auto}.on-android .open{max-height:none;padding-bottom:24px}.on-android .shot{height:auto;width:min(100%,300px)}}
 </style>
 <section id="screen" aria-label="Jabndi apps"></section>
-
-<style>
-.how{padding:clamp(40px,6vw,88px) var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 5vw;align-items:center}
-.how>img{width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgb(43 42 39/.18)}
-h2{font-size:clamp(26px,3vw,36px)}
-.how ul{list-style:none;padding:0;margin:20px 0 26px}
-.how li{padding:14px 0;border-top:1px solid var(--line)}
-.how li:last-child{border-bottom:1px solid var(--line)}
-@media(max-width:800px){.how{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="how">
-  <div><h2 data-t="how"></h2><ul><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ul>
-  <a class="btn" data-file="Jabndi-Office-Setup.exe" data-t="get"></a></div>
-  <img data-shot="launcher" alt="" width="1560" height="1020" loading="lazy">
-</section>
-
-<style>
-.each{background:var(--sand);padding:clamp(40px,5vw,72px) var(--pad)}
-.each>p{margin-top:8px;max-width:38em}
-#apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
-#apps a{--c:#3f4e63;display:flex;flex-direction:column;background:var(--c);color:var(--paper);border-radius:10px;padding:20px;text-decoration:none}
-#apps a:hover b{text-decoration:underline;text-underline-offset:4px}
-#apps img{width:60px;height:60px;margin-inline-start:-9px}
-#apps h3{font-size:20px;margin-top:12px}
-#apps span{font-size:15px;margin:6px 0 22px}
-#apps b{font-weight:600;margin-top:auto}
-@media(max-width:1000px){#apps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){#apps{grid-template-columns:minmax(0,1fr)}}
-.notes{padding:clamp(40px,5vw,72px) var(--pad);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4vw}
-.notes h3{font-size:20px;margin-bottom:6px}
-@media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
-footer{background:var(--ink);color:var(--paper);padding:28px var(--pad);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between}
-</style>
-<section class="each"><h2 data-t="each"></h2><p data-t="eachNote"></p><div id="apps"></div></section>
 <section class="notes">
-  <div><h3 data-t="n1"></h3><p data-t="n1t"></p></div>
-  <div><h3 data-t="n2"></h3><p data-t="n2t"></p></div>
+  <div class="win"><h3 data-t="n1"></h3><p data-t="n1t"></p></div>
+  <div class="and"><h3 data-t="a1"></h3><p data-t="a1t"></p></div>
+  <div><h3 data-t="n2"></h3><p data-os-t="n2t"></p></div>
   <div><h3 data-t="n3"></h3><p data-t="n3t"></p></div>
 </section>
+</div>
 </main>
 <footer><span data-t="by"></span><span data-t="legal"></span><a href="#privacy" data-t="privacy" style="color:inherit"></a></footer>
 <style>
@@ -121,44 +144,53 @@ footer{background:var(--ink);color:var(--paper);padding:28px var(--pad);font-siz
 {
 const RELEASE='https://github.com/marwanywr3-lab/jabndi-office/releases/latest/download/'
 const APPS=[
- {id:'washi',name:'Jabndi Washi',c:'#3f4e63',mb:137,ext:'DOCX'},
- {id:'tatami',name:'Jabndi Tatami',c:'#5a6b4d',mb:128,ext:'XLSX, CSV'},
- {id:'shoji',name:'Jabndi Shoji',c:'#97543a',mb:127,ext:'PPTX'},
- {id:'hanko',name:'Jabndi Hanko',c:'#9e3d32',mb:125,ext:'PDF'}]
+ {id:'washi',name:'Jabndi Washi',c:'#3f4e63',mb:137,apk:25,ext:'DOCX'},
+ {id:'tatami',name:'Jabndi Tatami',c:'#5a6b4d',mb:128,apk:24,ext:'XLSX, CSV'},
+ {id:'shoji',name:'Jabndi Shoji',c:'#97543a',mb:127,apk:11,ext:'PPTX'},
+ {id:'hanko',name:'Jabndi Hanko',c:'#9e3d32',mb:125,apk:4,ext:'PDF'}]
 const T={
-ar:{other:'English',title:'أربعة تطبيقات مكتبية هادئة لويندوز',intro:'اكتب مستنداتك، ورتّب جداولك، وجهّز عروضك، وعدّل ملفات PDF. تفتح ملفات وورد وإكسل وباوربوينت وتحفظها بصيغتها.',
+ar:{other:'English',title:'أربعة تطبيقات مكتبية هادئة',pick:'على أي جهاز بتستخدمها؟',pickW:'المشغّل والتطبيقات الأربعة للكمبيوتر',pickA:'التطبيقات الأربعة للجوال، ملفات APK',intro:'اكتب مستنداتك، ورتّب جداولك، وجهّز عروضك، وعدّل ملفات PDF. تفتح ملفات وورد وإكسل وباوربوينت وتحفظها بصيغتها.',
  get:'حمّل المشغّل',needs:'مجاني. ويندوز 10 أو 11 بنظام 64 بت. الحجم 91 ميجابايت.',
  washi:'للمستندات والرسائل والتقارير، والكتابة من اليمين لليسار.',tatami:'للجداول والمعادلات والرسوم البيانية، والورقة تنقلب لليمين.',shoji:'لتصميم الشرائح وتقديمها.',hanko:'لقراءة PDF والتعليم عليه وتعديل نصه.',
  how:'مشغّل واحد لكل التطبيقات',how1:'حمّل المشغّل وثبّته مرة واحدة.',how2:'اضغط تثبيت على التطبيق اللي تحتاجه، أو ثبّتها كلها.',how3:'افتح تطبيقاتك وحدّثها وأزلها من نفس المكان.',
- each:'أو حمّل كل تطبيق لحاله',eachNote:'كل تطبيق يشتغل بدون المشغّل وبدون بقية التطبيقات.',dl:n=>`تحميل، ${n} ميجابايت`,
+ each:'أو حمّل كل تطبيق لحاله',eachNote:'كل تطبيق يشتغل بدون المشغّل وبدون بقية التطبيقات.',dl:n=>`تحميل، ${n} ميجابايت`,ver:'الإصدار 0.1.0',
+ A:{each:'تطبيقات أندرويد',eachNote:'كل تطبيق ملف APK لحاله، ثبّت اللي تحتاجه. تحتاج أندرويد 8 أو أحدث.',washi:'للمستندات والرسائل، والنص يترتب على عرض شاشة الجوال.',tatami:'للجداول والمعادلات، ومعه شريط كتابة تحت الورقة.',shoji:'لتعديل الشرائح وعرضها من الجوال.',hanko:'لقراءة PDF والتعليم عليه وتوقيعه.',n2t:'التطبيقات تشتغل بدون إنترنت، وتفتح ملفاتك وتحفظها على جوالك مباشرة.'},
+ a1:'أندرويد بيطلب إذنك',a1t:'افتح الملف بعد التحميل، واسمح للمتصفح بتثبيت التطبيقات، ثم اضغط تثبيت. إذا حذّرك Play Protect لأن المطوّر جديد عليه، اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».',
  n1:'ويندوز بيحذّرك أول مرة',n1t:'التطبيقات جديدة وغير موقّعة رقميًا، فتطلع نافذة زرقاء. اضغط «مزيد من المعلومات» ثم «التشغيل على أي حال».',
  n2:'ملفاتك تبقى عندك',n2t:'التطبيقات تشتغل بدون إنترنت، وتحفظ على جهازك مباشرة.',
  n3:'هذا الإصدار الأول',n3t:'الإصدار 0.1.0 للتجربة. خلّ عندك نسخة من ملفاتك المهمة قبل ما تعدّلها.',
  by:'Jabndi Office من مروان باربود',privacy:'الخصوصية',legal:'مبني على GenOffice المفتوح المصدر (Apache 2.0). غير تابع لمايكروسوفت.',shot:n=>`لقطة من ${n}`,launcher:'المشغّل وفيه التطبيقات الأربعة'},
-en:{other:'العربية',title:'Four quiet office apps for Windows',intro:'Write documents, keep sheets, build slides and edit PDFs. They open Word, Excel and PowerPoint files and save them in the same format.',
+en:{other:'العربية',title:'Four quiet office apps',pick:'Where will you use them?',pickW:'The launcher and four apps for your computer',pickA:'Four apps for your phone, as APK files',intro:'Write documents, keep sheets, build slides and edit PDFs. They open Word, Excel and PowerPoint files and save them in the same format.',
  get:'Download the launcher',needs:'Free. Windows 10 or 11, 64-bit. 91 MB.',
  washi:'Documents, letters and reports, left to right or right to left.',tatami:'Tables, formulas and charts, with sheets that flip for Arabic.',shoji:'Design slides and present them.',hanko:'Read PDFs, mark them up and edit their text.',
  how:'One launcher for all of them',how1:'Download the launcher and install it once.',how2:'Press Install on the app you need, or install all four.',how3:'Open, update and remove your apps from the same window.',
- each:'Or take one app alone',eachNote:'Each app runs without the launcher and without the others.',dl:n=>`Download, ${n} MB`,
+ each:'Or take one app alone',eachNote:'Each app runs without the launcher and without the others.',dl:n=>`Download, ${n} MB`,ver:'Version 0.1.0',
+ A:{each:'The Android apps',eachNote:'Each app is its own APK, so install only what you need. Android 8 or later.',washi:'Documents and letters, with text that fits the width of your phone.',tatami:'Tables and formulas, with a typing bar under the sheet.',shoji:'Edit slides and present them from your phone.',hanko:'Read PDFs, mark them up and sign them.',n2t:'The apps work without internet, and open and save files straight on your phone.'},
+ a1:'Android will ask your permission',a1t:'Open the file after it downloads, allow your browser to install apps, then press Install. If Play Protect warns that the developer is new to it, choose “More details”, then “Install anyway”.',
  n1:'Windows will warn you once',n1t:'The apps are new and not digitally signed, so a blue window appears. Choose “More info”, then “Run anyway”.',
  n2:'Your files stay with you',n2t:'The apps work without internet and save straight to your computer.',
  n3:'This is the first version',n3t:'Version 0.1.0 is for trying out. Keep a copy of important files before you edit them.',
  by:'Jabndi Office by Marwan Barbood',privacy:'Privacy',legal:'Built on the open-source GenOffice (Apache 2.0). Not affiliated with Microsoft.',shot:n=>`${n} screenshot`,launcher:'The launcher with all four apps'}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
-let lang='ar',on='washi'
+let lang='ar',on='washi',os=''
 try{lang=localStorage.getItem('jabndi-lang')||(navigator.language.startsWith('ar')?'ar':'en')}catch{}
 if(!T[lang])lang='en'
-const file=n=>`${n.replace(' ','-')}-Setup.exe`
+const file=n=>n.replace(' ','-')+(os==='android'?'.apk':'-Setup.exe')
 $('#screen').innerHTML=APPS.map(a=>`<article class="leaf" id="${a.id}" style="--c:${a.c}"><button type="button" aria-label="${a.name}"><img src="img/jabndi-${a.id}.svg" alt=""><span dir="ltr">${a.name}</span></button>
- <div class="open"><div><img src="img/jabndi-${a.id}.svg" alt=""><span><h2><bdi>${a.name}</bdi></h2><p data-t="${a.id}"></p></span></div><img class="shot" data-shot="${a.id}" alt="" width="1360" height="860"></div></article>`).join('')
-$('#apps').innerHTML=APPS.map(a=>`<a style="--c:${a.c}" data-file="${file(a.name)}"><img src="img/jabndi-${a.id}.svg" alt=""><h3><bdi>${a.name}</bdi></h3><span><bdi>${a.ext}</bdi></span><b data-mb="${a.mb}"></b></a>`).join('')
+ <div class="open"><div><img src="img/jabndi-${a.id}.svg" alt=""><span><h2><bdi>${a.name}</bdi></h2><p data-os-t="${a.id}"></p></span></div><img class="shot" data-shot="${a.id}" alt="" width="1360" height="860"></div></article>`).join('')
+$('#apps').innerHTML=APPS.map(a=>`<a style="--c:${a.c}" data-app="${a.name}"><img src="img/jabndi-${a.id}.svg" alt=""><h3><bdi>${a.name}</bdi></h3><span><bdi data-ext="${a.ext}"></bdi><br><i data-t="ver"></i></span><b data-mb="${a.id}"></b></a>`).join('')
 $$('[data-file]').forEach(a=>a.href=RELEASE+a.dataset.file)
 function draw(){
  const t=T[lang],r=document.documentElement
  r.lang=lang;r.dir=lang==='ar'?'rtl':'ltr'
  $$('[data-t]').forEach(e=>e.textContent=t[e.dataset.t])
- $$('[data-mb]').forEach(e=>e.textContent=t.dl(e.dataset.mb))
- $$('[data-shot]').forEach(e=>{const id=e.dataset.shot;e.src=`img/${id}-${lang}.webp`;e.alt=id==='launcher'?t.launcher:t.shot(APPS.find(a=>a.id===id).name)})
+ document.body.className=os?'chosen on-'+os:''
+ $$('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os))
+ $$('[data-os-t]').forEach(e=>e.textContent=(os==='android'&&t.A[e.dataset.osT])||t[e.dataset.osT])
+ $$('[data-ext]').forEach(e=>e.textContent=os==='android'?e.dataset.ext.split(',')[0]:e.dataset.ext)
+ $$('[data-app]').forEach(a=>a.href=RELEASE+file(a.dataset.app))
+ $$('[data-mb]').forEach(e=>{const a=APPS.find(a=>a.id===e.dataset.mb);e.textContent=t.dl(os==='android'?a.apk:a.mb)})
+ $$('[data-shot]').forEach(e=>{const id=e.dataset.shot;const m=os==='android'&&id!=='launcher';e.width=m?412:id==='launcher'?1560:1360;e.height=m?800:id==='launcher'?1020:860;if(os)e.src=`img/${m?'phone-':''}${id}-${lang}.webp`;e.alt=id==='launcher'?t.launcher:t.shot(APPS.find(a=>a.id===id).name)})
  $('#lang').textContent=t.other
  $$('#privacy .tx').forEach(e=>{e.hidden=e.dataset.pl!==lang;e.querySelector('h1').id=e.hidden?'':'ptitle'})
  $('#privacy .x').setAttribute('aria-label',lang==='ar'?'إغلاق':'Close')
@@ -177,8 +209,11 @@ pv.querySelector('.x').onclick=()=>pv.close()
 pv.onclose=()=>{if(location.hash.startsWith('#privacy'))history.replaceState(null,'',location.pathname+location.search)}
 addEventListener('hashchange',route)
 $$('.leaf>button').forEach(b=>b.onclick=()=>{on=b.parentNode.id;draw()})
-draw()
-route()
+const choose=(v,go)=>{os=v;draw();if(go)$('#rest').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$$('#pick button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.os);choose(b.dataset.os,true)})
+const fromLink=()=>{const v=location.hash.slice(1);if(v==='windows'||v==='android')choose(v)}
+addEventListener('hashchange',fromLink)
+draw();fromLink();route()
 }
 </script>
 </body>

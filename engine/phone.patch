@@ -1,0 +1,204 @@
+diff --git a/apps/docs/src/renderer/App.tsx b/apps/docs/src/renderer/App.tsx
+index ad2a0a5..5b4da70 100644
+--- a/apps/docs/src/renderer/App.tsx
++++ b/apps/docs/src/renderer/App.tsx
+@@ -5557,6 +5557,8 @@ export function App() {
+     if (!doc || !el) return
+     let lastWidth = -1
+     const ro = new ResizeObserver(() => {
++      // the phone app's reflowed view has no page width to fit
++      if (document.documentElement.classList.contains('web')) return
+       const raw = rawFitWidth()
+       if (raw == null) return
+       const widthChanged = el.clientWidth !== lastWidth
+@@ -5581,7 +5583,7 @@ export function App() {
+   // pane resize: apply the same follow/clamp rules as the ResizeObserver above
+   const refitForCanvasWidth = useCallback(
+     (clampManual: boolean) => {
+-      if (!doc) return
++      if (!doc || document.documentElement.classList.contains('web')) return
+       const raw = rawFitWidth()
+       if (raw == null) return
+       const lf = lastFitRef.current
+diff --git a/apps/sheets/native/xlsx-engine/src/main.rs b/apps/sheets/native/xlsx-engine/src/main.rs
+index 3da7e30..9c8d187 100644
+--- a/apps/sheets/native/xlsx-engine/src/main.rs
++++ b/apps/sheets/native/xlsx-engine/src/main.rs
+@@ -128,3 +128,46 @@ fn serve_sequentially() {
+         }
+     }
+ }
++
++/// The phone app loads the engine into its page and calls it directly instead
++/// of talking to a process: one request line in, one response line out.
++#[cfg(target_arch = "wasm32")]
++mod in_page {
++    use super::Engine;
++    use std::cell::RefCell;
++
++    thread_local! {
++        static ENGINE: RefCell<Option<Engine>> = const { RefCell::new(None) };
++        static REPLY: RefCell<String> = const { RefCell::new(String::new()) };
++    }
++
++    #[unsafe(no_mangle)]
++    pub extern "C" fn phone_alloc(len: usize) -> *mut u8 {
++        Box::into_raw(vec![0u8; len].into_boxed_slice()).cast()
++    }
++
++    /// Takes back the buffer from `phone_alloc`; returns the reply's length.
++    ///
++    /// # Safety
++    /// `data` and `len` must be exactly one unused `phone_alloc` buffer.
++    #[unsafe(no_mangle)]
++    pub unsafe extern "C" fn phone_handle(data: *mut u8, len: usize) -> usize {
++        let line = unsafe { Box::from_raw(std::ptr::slice_from_raw_parts_mut(data, len)) };
++        let line = String::from_utf8_lossy(&line);
++        let reply = ENGINE.with_borrow_mut(|engine| {
++            engine
++                .get_or_insert_with(Engine::new)
++                .handle_line(&line)
++                .unwrap_or_default()
++        });
++        REPLY.with_borrow_mut(|slot| {
++            *slot = reply;
++            slot.len()
++        })
++    }
++
++    #[unsafe(no_mangle)]
++    pub extern "C" fn phone_reply() -> *const u8 {
++        REPLY.with_borrow(|reply| reply.as_ptr())
++    }
++}
+diff --git a/apps/sheets/src/renderer/App.tsx b/apps/sheets/src/renderer/App.tsx
+index ac577c7..2180b23 100644
+--- a/apps/sheets/src/renderer/App.tsx
++++ b/apps/sheets/src/renderer/App.tsx
+@@ -564,6 +564,7 @@ import { installLeadingSignFormula } from './leading-sign-formula-runtime'
+ import { installGraphemeDelete } from './delete-grapheme'
+ import { repaintCellText } from './display-repaint'
+ import { installNumberFormatFix } from './numfmt-fix'
++import { cellFromTyped } from './phone-entry'
+ import { installDateFunctions } from './date-functions'
+ import { installDefinedNameCacheFix } from './defined-name-cache'
+ import { installEmptyArgumentFix } from './empty-arguments'
+@@ -5625,6 +5626,15 @@ export function App({
+     }
+   }
+ 
++  // the phone app's own toolbar presses the ribbon's buttons
++  if ('phoneFile' in window) {
++    Object.assign(window, {
++      phoneCommand: handleRibbonCommand,
++      phoneUniver: univerRef.current,
++      phoneCell: cellFromTyped,
++    })
++  }
++
+   function handleRibbonCommand(command: string): void {
+     if (command.startsWith('query-refresh:')) {
+       void refreshQueryConnection(command.slice('query-refresh:'.length))
+diff --git a/apps/sheets/src/renderer/phone-entry.ts b/apps/sheets/src/renderer/phone-entry.ts
+new file mode 100644
+index 0000000..36c9d02
+--- /dev/null
++++ b/apps/sheets/src/renderer/phone-entry.ts
+@@ -0,0 +1,47 @@
++/**
++ * Cell entry for the phone app. On a touch keyboard the text is typed in a bar
++ * below the sheet, not in the grid, so what was typed is read here the way the
++ * cell editor reads it: formula, number, percent, currency, date, or text.
++ */
++import { CellValueType, type ICellData, numfmt } from '@univerjs/core'
++
++import { isDayFirstRegion, parseDayFirstDate } from './date-entry'
++
++const DIGITS = /[\u0660-\u0669\u06f0-\u06f9]/g
++
++/** Arabic keyboards type their own digits and separators; numbers are stored with 0-9. */
++function westernNumber(text: string): string {
++  const western = text
++    .replace(DIGITS, (d) => String(d.charCodeAt(0) & 15))
++    .replaceAll('\u066b', '.')
++    .replaceAll('\u066c', ',')
++    .replaceAll('\u066a', '%')
++  return /^[\s\d.,%+\-/():$€£]+$/.test(western) ? western.trim() : text
++}
++
++export function cellFromTyped(typed: string, pattern: string | undefined): ICellData {
++  const empty = { v: null, f: null, si: null, p: null }
++  if (typed === '') return empty
++  if (typed.startsWith('=') && typed.length > 1) return { ...empty, f: typed }
++  if (typed.startsWith("'")) return { ...empty, v: typed.slice(1), t: CellValueType.FORCE_STRING }
++  if (pattern && numfmt.getFormatInfo(pattern).isText) {
++    return { ...empty, v: typed, t: CellValueType.STRING }
++  }
++  const text = westernNumber(typed)
++  if (/^(true|false)$/i.test(text)) {
++    return { ...empty, v: text.toLowerCase() === 'true' ? 1 : 0, t: CellValueType.BOOLEAN }
++  }
++  const parsed = (isDayFirstRegion() && parseDayFirstDate(text)) || numfmt.parseValue(text)
++  if (!parsed || typeof parsed.v !== 'number') {
++    return { ...empty, v: typed, t: CellValueType.STRING }
++  }
++  const keeps =
++    !parsed.z ||
++    (pattern && numfmt.getFormatInfo(pattern).type === numfmt.getFormatInfo(parsed.z).type)
++  return {
++    ...empty,
++    v: parsed.v,
++    t: CellValueType.NUMBER,
++    ...(keeps ? {} : { s: { n: { pattern: parsed.z as string } } }),
++  }
++}
+diff --git a/apps/slides/src/main/shaped-metrics.ts b/apps/slides/src/main/shaped-metrics.ts
+index c61774e..4bbde04 100644
+--- a/apps/slides/src/main/shaped-metrics.ts
++++ b/apps/slides/src/main/shaped-metrics.ts
+@@ -48,6 +48,17 @@ const FONT_TABLE: Record<
+     sample: string
+   }>
+ > = {
++  // the phone app puts these two in its private file system; elsewhere on Linux they are absent
++  linux: [
++    { script: 'arabic', file: '/usr/share/fonts/arial.ttf', family: 'Arial', sample: 'ا' },
++    {
++      script: 'arabic',
++      serif: true,
++      file: '/usr/share/fonts/times.ttf',
++      family: 'Times New Roman',
++      sample: 'ا',
++    },
++  ],
+   darwin: [
+     // PowerPoint draws Arabic a face lacks in Arial, or in Times New Roman for a serif face
+     // (cs Verdana, Century Gothic and a missing DejaVu Sans export as Arial, Georgia as Times)
+@@ -287,7 +298,8 @@ export function initShapedMetrics(): void {
+         }
+       }
+       hb = mod
+-    } catch {
++    } catch (error) {
++      console.warn('[slides] text shaping is off', error)
+       hb = null // wasm init failed -> everything takes the original path
+     }
+   })()
+diff --git a/apps/slides/src/renderer/App.tsx b/apps/slides/src/renderer/App.tsx
+index e57645f..ab66d19 100644
+--- a/apps/slides/src/renderer/App.tsx
++++ b/apps/slides/src/renderer/App.tsx
+@@ -3781,6 +3781,13 @@ export function App() {
+     // The in-edit path mutates only the overlay DOM — re-read so the ribbon toggle follows the click
+     if (ctxRef.current.editing || ctxRef.current.editingCell) setSelRtl(liveRtl() ?? null)
+   }, [])
++  // the phone app's own toolbar presses the ribbon's buttons
++  if ('phoneFile' in window) {
++    Object.assign(window, {
++      phoneFormat: { onTextToggle, onAlign, onDirection, onFontSize, onTextColor, onElementTextColor },
++      phoneContext: ctxRef,
++    })
++  }
+   const onFill = useCallback(
+     (sourceId: string, fill: string | GradientFillSpec | SchemeFillSpec, sameStep?: boolean) =>
+       styleActions.onFill(ctxRef.current, sourceId, fill, sameStep),

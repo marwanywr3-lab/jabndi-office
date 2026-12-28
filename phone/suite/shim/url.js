@@ -1,0 +1,1 @@
+module.exports = { URL, URLSearchParams, pathToFileURL: (p) => new URL('file://' + encodeURI(p)), fileURLToPath: (u) => decodeURIComponent(new URL(u, 'file:///').pathname), parse: (u) => new URL(u, location.href), format: String }

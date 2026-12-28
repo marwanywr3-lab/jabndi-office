@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob:; font-src 'self' data: blob:">
+<title>Jabndi Hanko</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="old.js"></script>
+<section id="home">
+  <header><img src="img/jabndi-hanko.svg" alt="" width="44" height="44"><h1><bdi>Jabndi Hanko</bdi></h1><button id="lang" class="quiet"></button></header>
+  <button id="open"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50"/><path d="M60 40v40M40 60h40"/></svg><span></span></button>
+  <h2 id="rt"></h2>
+  <ul id="recent"></ul>
+</section>
+<section id="view" hidden>
+  <header id="top"><button id="back" class="ic"></button><b id="name"><bdi></bdi></b><button id="undo" class="ic"></button><button id="save"></button></header>
+  <div id="mid"><div id="scroll"><div id="pages"></div></div><button id="pageno"></button></div>
+  <div id="opts" hidden></div>
+  <nav id="tools"></nav>
+</section>
+<div id="wait" hidden role="status"><p></p></div>
+<div id="shade" hidden></div>
+<section id="sheet" hidden role="dialog" aria-modal="true"></section>
+<p id="toast" role="status" hidden></p>
+<script src="lib/pdf-lib.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

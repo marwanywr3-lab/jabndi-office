@@ -1,0 +1,1 @@
+module.exports={platform:()=>'linux',tmpdir:()=>'/tmp',homedir:()=>'/home',hostname:()=>'phone',type:()=>'Linux',release:()=>'',arch:()=>'arm64',cpus:()=>[{model:''}],totalmem:()=>4e9,freemem:()=>2e9,EOL:'\n',userInfo:()=>({username:'',homedir:'/home'}),availableParallelism:()=>1,networkInterfaces:()=>({}),version:()=>'',endianness:()=>'LE',constants:{signals:{}}}
