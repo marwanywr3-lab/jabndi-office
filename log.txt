@@ -1,0 +1,17 @@
+--- washi
+sample.docx: 1 file pushed, 0 skipped. 256.5 MB/s (37167 bytes in 0.000s)
+Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36
+opened after 6386 ms
+ok   opens a file from the system picker
+ok   typing lands in the document
+ok   the Bold tool works while the keyboard is open
+ok   the text does not slide sideways
+Save | Save a copy | Share
+ok   Save writes to the original file
+ok   the share sheet opens
+ok   the system asks where to save a copy
+ undefined | 37416 sample (1).docx | 37416 sample.docx |  undefined
+ok   Back returns home, with the file in Recent
+ok   a new blank file opens
+ok   the release APK installs and starts
+exit 0
