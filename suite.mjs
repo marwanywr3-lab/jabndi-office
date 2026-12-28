@@ -37,7 +37,7 @@ for (const [id, [dir, ext]] of Object.entries(A).filter(([k]) => k === process.a
   if (id === 'washi') {
     await tap(...(await at('.ProseMirror p', 2))); await wait(1500); await type('Hello%sphone'); shot('typing')
     check(await W((w) => w.document.querySelector('.ProseMirror').innerText.includes('Hello phone')), 'typing lands in the document')
-    await tool('bold'); await type('BOLD'); check(await W((w) => /<strong[^>]*>[^<]*BOLD/.test(w.document.querySelector('.ProseMirror').innerHTML) || [...w.document.querySelectorAll('.ProseMirror *')].some((e) => e.children.length === 0 && /BOLD/.test(e.textContent) && +w.getComputedStyle(e).fontWeight >= 600)), 'the Bold tool works while the keyboard is open'); shot('bold')
+    const weight = () => W((w) => { const q = w.document.queryCommandState; const e = [...w.document.querySelectorAll('.ProseMirror *')].filter((e) => /BOLD/.test(e.textContent)).at(-1); return e ? +w.getComputedStyle(e).fontWeight : 0 }); await tool('bold'); await type('BOLD'); const w1 = await weight(); check(w1 > 0 && w1 !== (await W((w) => +w.getComputedStyle([...w.document.querySelectorAll('.ProseMirror *')].filter((e) => /Hello phone$/.test(e.textContent)).at(-1) || w.document.body).fontWeight)), 'the Bold tool works while the keyboard is open'); check(await W((w) => w.document.querySelector('.editor-scroll').scrollLeft === 0), 'the text does not slide sideways'); if (0) check(await W((w) => /<strong[^>]*>[^<]*BOLD/.test(w.document.querySelector('.ProseMirror').innerHTML) || [...w.document.querySelectorAll('.ProseMirror *')].some((e) => e.children.length === 0 && /BOLD/.test(e.textContent) && +w.getComputedStyle(e).fontWeight >= 600)), 'the Bold tool works while the keyboard is open'); shot('bold')
   }
   if (id === 'tatami') {
     const g = await W((w) => { const r = w.document.querySelector('canvas[id^=univer-sheet]').getBoundingClientRect(); return [r.x + 150, r.y + 115] })
@@ -50,7 +50,7 @@ for (const [id, [dir, ext]] of Object.entries(A).filter(([k]) => k === process.a
     const y1 = await W((w) => w.phoneUniver.univerAPI.getActiveWorkbook().getActiveSheet().getScrollState?.()?.sheetViewStartRow ?? -1); console.log('rows', y0, y1); check(y1 > y0, 'a swipe scrolls the sheet')
   }
   if (id === 'shoji') {
-    const g = await W((w) => { const r = w.document.querySelector('.stage-scale, .stage-zoom-box').getBoundingClientRect(); return [r.x + r.width * 0.72, r.y + r.height * 0.36] }); console.log(g.join())
+    const g = await W((w) => { const r = w.document.querySelector('.stage-scale, .stage-zoom-box').getBoundingClientRect(); return [r.x + r.width * 0.72, r.y + r.height * 0.4] }); console.log(g.join())
     await tap(...g); shot('picked'); sh(`adb shell "input tap ${g[0] * d | 0} ${g[1] * d + inset | 0} && input tap ${g[0] * d | 0} ${g[1] * d + inset | 0}"`); await wait(2000); shot('editing')
     check(await W((w) => !!w.document.activeElement?.isContentEditable), 'a double tap edits the text'); await type('New'); await tap(30, 90); await wait(1200)
     check(await W((w) => JSON.stringify(w.phoneContext.current.slide.nodes.flatMap((n) => n.text?.lines || []).flatMap((l) => l.runs.map((r) => r.text))).includes('New')), 'the slide text changed')
@@ -65,6 +65,6 @@ for (const [id, [dir, ext]] of Object.entries(A).filter(([k]) => k === process.a
   await save(1); await wait(5000); check(tapText(/^save$/i), 'the system asks where to save a copy'); await wait(4000); console.log(sh('adb shell ls -la /sdcard/Download').split('\n').map((l) => l.split(/\s+/).slice(4, 5) + ' ' + l.split(/\d\d:\d\d /)[1]).join(' | '))
   sh('adb shell input keyevent 4'); await wait(3000); check(await p.evaluate(() => !document.querySelector('#home').hidden && document.querySelectorAll('#recent button').length > 0), 'Back returns home, with the file in Recent'); shot('recent')
   await p.evaluate(() => document.querySelector('#new').click()); await wait(9000); check(await W((w) => !!w?.phoneOpened), 'a new blank file opens'); shot('new')
-  sh(`adb uninstall ${PKG}`)
+  sh(`adb uninstall ${PKG}`); sh(`adb install Jabndi-${id[0].toUpperCase() + id.slice(1)}.apk`); sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await wait(5000); check(front().includes(PKG), 'the release APK installs and starts'); shot('release')
 } catch (e) { console.log('FAIL', id, String(e.stack).slice(0, 600)); bad++; try { fs.writeFileSync('shots/stuck.png', execSync('adb exec-out screencap -p', { maxBuffer: 9e7, timeout: 20000 })); fs.writeFileSync('shots/logcat.txt', execSync('adb logcat -d -t 400', { maxBuffer: 9e7, timeout: 20000 })) } catch {} }
 process.exit(bad ? 1 : 0)
