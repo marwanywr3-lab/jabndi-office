@@ -1,0 +1,32 @@
+--- washi
+sample.docx: 1 file pushed, 0 skipped. 329.9 MB/s (37167 bytes in 0.000s)
+Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Mobile Safari/537.36
+opened after 5459 ms
+ok   opens a file from the system picker
+ok   typing lands in the document
+FAIL the Bold tool works while the keyboard is open
+Save | Save a copy | Share
+ok   Save writes to the original file
+ok   the share sheet opens
+ok   the system asks where to save a copy
+ undefined | 37410 sample (1).docx | 37410 sample.docx |  undefined
+ok   Back returns home, with the file in Recent
+ok   a new blank file opens
+--- tatami
+sample.xlsx: 1 file pushed, 0 skipped. 65.1 MB/s (7044 bytes in 0.000s)
+opened after 5041 ms
+ok   opens a file from the system picker
+cell B4
+ok   a tap picks a cell
+ok   typing changes the cell
+rows 0 3
+ok   a swipe scrolls the sheet
+Save | Save a copy | Share
+ok   Save writes to the original file
+ok   the share sheet opens
+ok   the system asks where to save a copy
+ undefined | 37410 sample (1).docx | 7050 sample (1).xlsx | 37410 sample.docx | 7050 sample.xlsx |  undefined
+ok   Back returns home, with the file in Recent
+ok   a new blank file opens
+--- shoji
+sample.pptx: 1 file pushed, 0 skipped. 220.4 MB/s (32327 bytes in 0.000s)
