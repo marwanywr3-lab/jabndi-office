@@ -18,6 +18,7 @@ const [device] = await pw._android.devices()
 const wv = await device.webView({ pkg: PKG }); const p = await wv.page()
 p.on('pageerror', (e) => console.log('page error', e.message))
 console.log(await p.evaluate(() => navigator.userAgent))
+if (+(await p.evaluate(() => /Chrome\/(\d+)/.exec(navigator.userAgent)[1])) < 115) { check(await p.evaluate(() => !!document.querySelector('#old')), 'an old engine gets a clear message'); process.exit(bad ? 1 : 0) }
 check(await p.evaluate(() => !!window.Phone && !document.querySelector('#home').hidden), 'home screen runs in the app')
 // the real system picker
 await p.evaluate(() => document.querySelector('#open').click()); await wait(5000); shot('2-picker')
@@ -46,6 +47,7 @@ sh('adb shell input keyevent 4'); await wait(1500); if (await p.evaluate(() => !
 check(await p.evaluate(() => document.querySelectorAll('#recent button').length === 1 && document.querySelector('#view').hidden), 'back returns to the home screen'); shot('9-recent')
 await p.evaluate(() => document.querySelector('#recent button').click()); await wait(3500)
 check(await p.evaluate(() => window.hanko.doc?.name === 'sample.pdf'), 'a recent file opens again')
+await p.evaluate(() => window.onBack()); await wait(500)
 sh(`adb uninstall ${PKG}`); sh('adb install Jabndi-Hanko.apk'); sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await wait(5000)
 check(front().includes(PKG), 'the release APK installs and starts'); shot('10-release')
 process.exit(bad ? 1 : 0)
