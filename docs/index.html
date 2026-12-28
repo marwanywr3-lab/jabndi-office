@@ -109,7 +109,13 @@ footer{background:var(--ink);color:var(--paper);padding:28px var(--pad);font-siz
   <div><h3 data-t="n3"></h3><p data-t="n3t"></p></div>
 </section>
 </main>
-<footer><span data-t="by"></span><span data-t="legal"></span><a href="privacy.html" data-t="privacy" style="color:inherit"></a></footer>
+<footer><span data-t="by"></span><span data-t="legal"></span><a href="#privacy" data-t="privacy" style="color:inherit"></a></footer>
+<style>
+#privacy{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;background:var(--paper);color:var(--ink);line-height:1.8}
+#privacy .box{max-width:720px;margin:auto;padding:20px max(16px,5vw) 72px}#privacy .x{position:sticky;top:12px;float:inline-end;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:99px;width:42px;height:42px;cursor:pointer}
+#privacy h1{font-size:40px;line-height:1.3;margin:44px 0 12px}#privacy h2{font-size:20px;margin:32px 0 4px}#privacy p{margin:0}#privacy .lead{font-size:20px}#privacy .up{color:var(--soft);margin-top:36px}#privacy a{color:inherit;text-underline-offset:4px}
+</style>
+<dialog id="privacy" aria-labelledby="ptitle"><div class="box"><button type="button" class="x">✕</button><div class="tx" data-pl="ar" hidden><h1>الخصوصية</h1><p class="lead">لا توجد حسابات ولا إعلانات ولا أدوات تتبع. مستنداتك تبقى على جهازك ولا تصل إلينا.</p><h2>الموقع</h2><p>يستضيف GitHub Pages هذا الموقع وقد يسجل عنوان IP ووقت الزيارة لتشغيله وحمايته. يحفظ متصفحك اللغة التي تختارها، ولا تصلنا.</p><h2>التنزيل والتحديث</h2><p>ملفات التثبيت مستضافة على GitHub. المشغّل يتصل به ليعرف أحدث إصدار ويحمّل ما تطلبه، فيرى GitHub عنوان IP الخاص بك. ويقرأ المشغّل من ويندوز أي تطبيقات Jabndi مثبتة ليعرض حالتها، وهذه المعلومة لا تغادر جهازك.</p><h2>التطبيقات</h2><p>تعمل على جهازك وتحفظ ملفاتك وإعداداتك فيه. بُنيت من GenOffice بدون مفاتيح إحصاءات الاستخدام، فلا ترسل إحصاءات. بعض ميزات GenOffice الاختيارية، مثل الذكاء الاصطناعي، تحتاج الإنترنت؛ وهي مخفية أو متوقفة افتراضياً، وإذا شغّلت شيئاً منها فقد يُرسل محتوى مستندك إلى الخدمة التي تختارها وتسري عليه سياستها.</p><h2>إذا راسلتنا</h2><p>يصلنا بريدك وما تكتبه، ونستخدمه للرد فقط. بريدنا على Gmail فتحفظ Google الرسالة. لا نبيعها ولا نشاركها، ونحذفها إذا طلبت.</p><h2>حقوقك</h2><p>بموجب نظام حماية البيانات الشخصية السعودي لك أن تطلب الاطلاع على بياناتك أو نسخة منها أو تصحيحها أو حذفها. اكتب إلى <a href="mailto:info.marbo@marwanbarbood.com" dir="ltr">info.marbo@marwanbarbood.com</a> ونرد عليك.</p><h2>من نحن</h2><p>Jabndi Office من مشاريع Marbo، ويديره مروان باربود. إذا تغيرت هذه السياسة نحدّثها هنا بتاريخ جديد.</p><p class="up">آخر تحديث: 28 ديسمبر 2026</p></div><div class="tx" data-pl="en" hidden><h1>Privacy</h1><p class="lead">There are no accounts, ads or trackers. Your documents stay on your computer and never reach us.</p><h2>The website</h2><p>GitHub Pages hosts this site and may log your IP address and the time of your visit, to keep it running and secure. Your browser remembers the language you pick, and that never reaches us.</p><h2>Downloads and updates</h2><p>The installers are hosted on GitHub. The launcher contacts it to find the latest version and download what you ask for, so GitHub sees your IP address. The launcher also reads from Windows which Jabndi apps are installed, to show their status. That stays on your computer.</p><h2>The apps</h2><p>They run on your computer and keep your files and settings there. They are built from GenOffice without its usage-analytics keys, so they send no usage statistics. Some optional GenOffice features, such as AI, need the internet. They are hidden or off by default. If you turn one on, content from your document may be sent to the service you choose, under that service’s policy.</p><h2>When you email us</h2><p>We get your email address and whatever you write, and use them only to reply. Our mailbox is on Gmail, so Google stores the message. We don’t sell or share it, and we delete it when you ask.</p><h2>Your rights</h2><p>Under the Saudi Personal Data Protection Law you can ask to see your data, get a copy, correct it or have it deleted. Write to <a href="mailto:info.marbo@marwanbarbood.com" dir="ltr">info.marbo@marwanbarbood.com</a> and we’ll reply.</p><h2>Who we are</h2><p>Jabndi Office is a Marbo project, run by Marwan Barbood. If this policy changes, we update it here with a new date.</p><p class="up">Last updated: 28 December 2026</p></div></div></dialog>
 
 <script>
 {
@@ -154,11 +160,25 @@ function draw(){
  $$('[data-mb]').forEach(e=>e.textContent=t.dl(e.dataset.mb))
  $$('[data-shot]').forEach(e=>{const id=e.dataset.shot;e.src=`img/${id}-${lang}.webp`;e.alt=id==='launcher'?t.launcher:t.shot(APPS.find(a=>a.id===id).name)})
  $('#lang').textContent=t.other
+ $$('#privacy .tx').forEach(e=>{e.hidden=e.dataset.pl!==lang;e.querySelector('h1').id=e.hidden?'':'ptitle'})
+ $('#privacy .x').setAttribute('aria-label',lang==='ar'?'إغلاق':'Close')
  $$('.leaf').forEach(e=>e.classList.toggle('on',e.id===on))
 }
 $('#lang').onclick=()=>{lang=lang==='ar'?'en':'ar';try{localStorage.setItem('jabndi-lang',lang)}catch{};draw()}
+// the policy is part of this page: #privacy opens it in the page's language, #privacy-ar or -en picks one
+const pv=$('#privacy')
+function route(){
+ const m=location.hash.match(/^#privacy(?:-(ar|en))?$/)
+ if(!m)return pv.open&&pv.close()
+ if(m[1]&&m[1]!==lang){lang=m[1];draw()}
+ if(!pv.open){pv.showModal();pv.scrollTop=0}
+}
+pv.querySelector('.x').onclick=()=>pv.close()
+pv.onclose=()=>{if(location.hash.startsWith('#privacy'))history.replaceState(null,'',location.pathname+location.search)}
+addEventListener('hashchange',route)
 $$('.leaf>button').forEach(b=>b.onclick=()=>{on=b.parentNode.id;draw()})
 draw()
+route()
 }
 </script>
 </body>
