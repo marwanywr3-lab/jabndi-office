@@ -1,0 +1,2 @@
+*.exe.* binary
+parts/SHA256SUMS text eol=lf

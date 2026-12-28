@@ -1,0 +1,43 @@
+name: Test on Windows, then release
+on:
+  push:
+    branches: [installers]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join and verify the installers
+        shell: bash
+        run: |
+          mkdir dist
+          for f in Office Washi Tatami Shoji Hanko; do cat parts/Jabndi-$f-Setup.exe.* > dist/Jabndi-$f-Setup.exe; done
+          cp parts/apps.json dist/
+          (cd dist && sha256sum -c ../parts/SHA256SUMS)
+      - name: Install and open everything
+        shell: bash
+        run: |
+          npm init -y > /dev/null
+          npm i --no-audit --no-fund electron@43 playwright-core@1.61
+          node node_modules/electron/install.js || true
+          node test/e2e.mjs
+      - name: The launcher's own installer
+        shell: pwsh
+        run: |
+          Start-Process dist/Jabndi-Office-Setup.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Jabndi Office.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'launcher not installed' }
+          $p = Start-Process $exe.FullName -PassThru; Start-Sleep 8
+          if ($p.HasExited) { throw 'launcher closed by itself' }
+          Write-Host "ok   $($exe.FullName)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: screenshots, path: shots }
+      - name: Release
+        shell: bash
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release create v0.1.0 dist/*.exe dist/apps.json --target main --title "Jabndi Office 0.1.0" --notes "First release: the launcher, Washi, Tatami, Shoji and Hanko for Windows 10 and 11 (64-bit). The apps are not digitally signed yet."

@@ -1,0 +1,31 @@
+{
+ "launcher": {
+  "version": "0.1.0"
+ },
+ "apps": {
+  "washi": {
+   "version": "0.1.0",
+   "file": "Jabndi-Washi-Setup.exe",
+   "size": 143428542,
+   "sha256": "50bbedc4d6dd0918a34efbe0d277be07d1b4f06dd9e706efb580d2990cdec00c"
+  },
+  "tatami": {
+   "version": "0.1.0",
+   "file": "Jabndi-Tatami-Setup.exe",
+   "size": 134506757,
+   "sha256": "82f15b055109ae599da0f942bec1d6744d1b3cda68361af75a18e229e7e14efa"
+  },
+  "shoji": {
+   "version": "0.1.0",
+   "file": "Jabndi-Shoji-Setup.exe",
+   "size": 133197605,
+   "sha256": "b5c510f77b11b10c51a04c226563887e52bed14ab9204397ca723d55f7d08b26"
+  },
+  "hanko": {
+   "version": "0.1.0",
+   "file": "Jabndi-Hanko-Setup.exe",
+   "size": 130753246,
+   "sha256": "c56ad4cb00213dac039d6c2cb1b28540a5891bc8f2cea91ebcf589d316b3d61d"
+  }
+ }
+}
