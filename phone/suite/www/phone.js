@@ -227,6 +227,18 @@
     addEventListener('touchmove', (e) => { if (e.touches.length !== 2 || !d0) return; e.preventDefault(); e.stopPropagation(); const d = span(e); if (Math.abs(d - d0) < 6) return; e.target.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, ctrlKey: true, deltaY: (d0 - d) * 0.9, clientX: (e.touches[0].clientX + e.touches[1].clientX) / 2, clientY: (e.touches[0].clientY + e.touches[1].clientY) / 2 })); d0 = d }, { capture: true, passive: false })
   }
 
+  /* ---------- Shoji: a second tap on selected text types in it, however slow ---------- */
+  if (app === 'slides') {
+    let from = null
+    const one = () => { const c = window.phoneContext?.current; return c && c.selectedIds.length === 1 && !c.editing && !c.editingCell ? c.selectedIds[0] : null }
+    addEventListener('pointerdown', (e) => { from = e.pointerType === 'touch' && e.target.tagName === 'CANVAS' && e.target.closest('.stage-col') ? { id: one(), x: e.clientX, y: e.clientY } : null }, true)
+    addEventListener('pointerup', (e) => {
+      const f = from; from = null
+      if (!f?.id || Math.hypot(e.clientX - f.x, e.clientY - f.y) > 10) return
+      setTimeout(() => { if (one() === f.id) document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'F2', code: 'F2', keyCode: 113, bubbles: true, cancelable: true })) }, 330)
+    }, true)
+  }
+
   /* ---------- Shoji: present ---------- */
   // The stage itself fills the screen: same drawing, sharp at any size.
   let endShow = () => {}
